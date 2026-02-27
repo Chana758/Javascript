@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dom + Html</title>
+</head>
+<body>
+    <p id="txt">Hello World</p>
+    <h3>Hello</h3>
+    <h2 id="txt1ID"></h2>
+    <h1 class="txt2Class"></h1>
+    <span></span><br><br>
+    <input type="text" name="username">
+    <p id="demo"></p>
+
+    <!-- Crteate New Element :(Rean youtube more) -->
+     <button type="button" onclick="createp()">Create P Tag</button>
+    <!-- append()  -->
+    <div id="mydiv">Ah JMR</div>
+    
+</body>
+<script>
+    //append :មិនលុបអត្ថបទ/element ចាស់ វាបង្ហាញទាំងចាស់ទាំងថ្មី។
+    const add =document.getElementById("mydiv");
+    add.append(" សួស្តីក្រចេះ the beautiful place");
+    
+    // By id
+    const text=document.getElementById("txt");
+    // ដាក់តែអក្សរ (No HTML) វាអត់អាចដាក់ Tag HTML បានទេដូច ​(h1,p,...)
+    text.textContent="ETEC CENTER";//Use for show elemaent and add element
+    //textContent: លុបអត្ថបទ/element ចាស់ទាំងអស់ នៅក្នុង element មុនពេលបន្ថែមថ្មី។
+    //console.log(text.textContent);ចំពោះការប្រើ append,textContent បាច់ប្រើ​ consol.log ក៏បាន​វា​ run auto 
+    
+    //By tag name
+    const text2= document.getElementsByTagName('h3');
+    // console.log(text2[0].textContent);
+    // querySelector have : by id , class, ...វា​ដូចទៅនឹងការចាប់ក្នុង​ CSS ដែរ
+    const txt1 =document.querySelector("#txt1ID");
+    const txt2 =document.querySelector(".txt2Class");
+    const txt3 =document.querySelector('span');
+
+// ចំពោះការប្រើ append,textContent បាច់ប្រើ​ consol.log ក៏បាន​វា​ run auto 
+    txt1.textContent="Selector By ID";
+    txt2.textContent="Selsctor By Class";
+    txt3.textContent="My name is Channa";
+
+    // console.log(txt2.textContent);
+    // console.log(txt3.textContent);
+//by name ៖​ ពេញនិយមប្រើក្នុង PHP + LARAVEl ចាប់ Form តាមរយៈ name
+    const text5 = document.getElementsByName("username");
+
+    const p=document.getElementById("demo");
+    p.textContent = text5[0].value;
+    // Show result 
+    text5[0].addEventListener("input", function() {
+    p.textContent = text5[0].value;
+    });
+
+    //Crteate New Element :(Rean youtube more)
+     function createp(){
+        var myh1= document.createElement('h1');
+        var myp= document.createElement('p');
+        var mytext=document.createTextNode('Hello Kratie');
+        var mytex=document.createTextNode('I live in kratie province.');
+     myh1.append(mytext);
+     myp.append(mytex);
+     document.getElementById('mydiv').appendChild(myh1);
+     document.getElementById('mydiv').appendChild(myp);
+     }
+     //Use append()Or appenChild ប្រើដើម្បី បន្ថែមអត្ថបទ ឬ element ទៅក្នុង HTML element។
+     //ប្រើមួយណាក៏បាន តែappend()ប្រើបានច្រើនរបៀបជាងappenChild
+     //append() :អាចបន្ថែម Node, text, ឬទាំងពីរជាមួយគ្នា។អាចបន្ថែម ច្រើន item ក្នុងពេលតែមួយ។
+     //ល្អសម្រាប់ធ្វើការបន្ថែមអត្ថបទដោយផ្ទាល់ដោយមិនចាំបាច់ប្រើ createTextNode។
+     //appenChild :ប្រើបន្ថែម Node មួយ (element ឬ textNode) ទៅក្នុង parent element។អាចបន្ថែម តែមួយ item ក្នុងពេលតែមួយ។
+     //មិនអាចបន្ថែម string តាមផ្ទាល់បាន (ត្រូវប្រើ createTextNode ជំនួស)។
+     //textContent: ប្ដូរអត្ថបទចាស់ទាំងអស់ → វានឹង លុបអត្ថបទ ឬ element ចាស់ទាំងអស់ មុនបន្ថែមថ្មី។
+</script>
+</html>
